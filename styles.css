@@ -1,0 +1,224 @@
+:root {
+  --bg-page: #0f172a;
+  --bg-card: #1e293b;
+  --bg-display: #0f172a;
+  --border-card: rgba(148, 163, 184, 0.16);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-error: #fca5a5;
+
+  --key-bg: #334155;
+  --key-bg-hover: #3f4f66;
+  --key-bg-active: #475569;
+
+  --key-utility-bg: #273449;
+  --key-utility-hover: #33425b;
+  --key-utility-text: #cbd5e1;
+
+  --key-operator-bg: #1d4ed8;
+  --key-operator-hover: #2563eb;
+  --key-operator-active-ring: #93c5fd;
+
+  --key-equals-bg: #059669;
+  --key-equals-hover: #10b981;
+
+  --shadow-card: 0 24px 48px -12px rgba(2, 6, 23, 0.65);
+  --radius-card: 24px;
+  --radius-key: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: radial-gradient(circle at top, #1e293b 0%, var(--bg-page) 70%);
+  color: var(--text-primary);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.calculator {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.calculator__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.calculator__title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.display {
+  background: var(--bg-display);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  min-height: 98px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.display__expression {
+  min-height: 1.25rem;
+  max-width: 100%;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.display__value {
+  display: block;
+  max-width: 100%;
+  font-size: 2.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.display__value::-webkit-scrollbar {
+  display: none;
+}
+
+.display__value--compact {
+  font-size: 1.75rem;
+}
+
+.display__value--error {
+  color: var(--text-error);
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-key);
+  height: 58px;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--key-bg);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.06s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.key:hover {
+  background: var(--key-bg-hover);
+}
+
+.key:active,
+.key.is-pressed {
+  transform: scale(0.96);
+  background: var(--key-bg-active);
+}
+
+.key:focus-visible {
+  outline: 2px solid var(--key-operator-active-ring);
+  outline-offset: 2px;
+}
+
+.key--utility {
+  background: var(--key-utility-bg);
+  color: var(--key-utility-text);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.key--utility:hover {
+  background: var(--key-utility-hover);
+}
+
+.key--operator {
+  background: var(--key-operator-bg);
+  font-size: 1.35rem;
+}
+
+.key--operator:hover {
+  background: var(--key-operator-hover);
+}
+
+.key--operator.is-active {
+  background: var(--key-operator-hover);
+  box-shadow: 0 0 0 2px var(--key-operator-active-ring);
+}
+
+.key--equals {
+  background: var(--key-equals-bg);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.key--equals:hover {
+  background: var(--key-equals-hover);
+}
+
+.keyboard-hint {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.keyboard-hint kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border-card);
+  background: rgba(30, 41, 59, 0.85);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.7rem;
+}
